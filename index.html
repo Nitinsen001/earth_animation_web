@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="./assets/jpmt/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jain Prabuddh Manch Trust &middot; Jaintva</title>
+<link rel="stylesheet" href="./jpmt.css">
+<style>
+:root{color:#F5F2EB;background:#151515;font:400 15px/1.5 Arial,sans-serif;--gold:#C6A56B;--sand:#D9C6A5;--marble:#F5F2EB}
+*{box-sizing:border-box}
+html,body{width:100%;margin:0;overflow-x:clip}
+.scroll-journey{height:560vh;height:560svh;overflow-anchor:none}
+.scroll-journey.is-static{height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+[hidden]{display:none!important}
+.experience{position:sticky;top:0;isolation:isolate;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#151515;--arrival:0;--intro-overlay:1;--poster:1}
+.backgrounds,.background,.shade,.portal-canvas,.scene-canvas,.preloader,.preloader img{position:absolute;inset:0;width:100%;height:100%}
+.background,.preloader img{object-fit:cover}
+.shade{z-index:2;pointer-events:none;opacity:var(--arrival);background:linear-gradient(0deg,#10100efa,transparent 49%),linear-gradient(90deg,#11120d9c,transparent 39%,transparent 62%,#11120d72)}
+.scene-canvas{z-index:1;pointer-events:none}
+.experience.voyage-ready .preloader{background:transparent}
+.experience.voyage-ready .preloader img{opacity:var(--poster)}
+.orbit-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.portal-canvas{z-index:3;pointer-events:none}
+.chrome{position:absolute;z-index:4;opacity:var(--arrival)}
+.experience:not(.is-arrived) .chrome{pointer-events:none}
+.experience.is-intro .chrome{visibility:hidden;pointer-events:none}
+
+.header{left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);top:clamp(18px,3.4vh,36px);display:flex;justify-content:flex-end}
+.header-actions,.nav{display:flex;align-items:center;gap:8px}
+.nav button,.menu{height:42px;padding:0 16px;border:1px solid #e6d3ad69;border-radius:999px;background:#242019ba;color:var(--marble);font-size:13px}
+.nav button:hover,.menu:hover{border-color:var(--gold)}
+.menu{background:var(--marble);color:#201c17;border-color:transparent}
+.planet-list{left:clamp(20px,4vw,64px);top:45%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px}
+.experience.is-menu-open .planet-list{display:flex;z-index:8;left:auto;right:clamp(20px,4vw,64px);top:calc(clamp(18px,3.4vh,36px) + 52px);transform:none;animation:none;padding:8px 12px;background:#201a13f2;border:1px solid #e2c69375}
+.planet-item{position:relative;text-align:left;padding:6px 6px 6px 22px;border:0;background:none;color:#f4ebd8;font-size:14px;text-shadow:0 1px 8px #000}
+.planet-item.active{font-weight:700;color:#ffdfaa}
+.planet-item.active::before{position:absolute;left:0;top:calc(50% - 4px);content:'';width:8px;height:8px;border-radius:50%;background:#e3bc82}
+.portal-wrap{left:41%;top:44%;width:clamp(185px,19vw,272px);transform:translate(-50%,-50%)}
+.portal-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;color:#f4e8d4;font-size:12px;text-shadow:0 1px 8px #000}
+.portal-heading strong{color:#ffe0ab;font-size:13px}
+.portal{position:relative;display:block;width:100%;aspect-ratio:320/272;padding:0;border:1px solid #e1c18aab;border-radius:58px;background:transparent}
+.portal:disabled{pointer-events:none}
+.discovery{right:clamp(20px,4vw,64px);top:21%;width:min(29vw,340px);padding:18px 20px 20px;background:#201a13d9;border:1px solid #e2c69375;border-radius:2px;box-shadow:0 16px 40px #0003}
+.discovery h2{font:400 clamp(24px,2.2vw,36px)/1.06 Georgia,serif;margin:0}
+.discovery p{margin:10px 0 13px;color:#eee3d0;font-size:13px;line-height:1.45}
+.discovery article{padding:9px 0 0;border-top:1px solid #dfcaa552}
+.discovery article+article{margin-top:9px}
+.discovery h3{margin:0;color:#edd29e;font-size:10px;letter-spacing:.16em}
+.discovery article p{margin:3px 0 0;font-size:12px}
+.planet-content{left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);bottom:clamp(15px,3vh,38px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
+.experience-title h1{margin:0;font:400 clamp(62px,11vw,194px)/.83 Georgia,serif;letter-spacing:-.074em;color:var(--marble);text-shadow:0 10px 45px #0005}
+.experience-title p{margin:12px 0 0;color:#f3d8aa;font-size:clamp(12px,1.2vw,18px);letter-spacing:.14em}
+.preloader{z-index:20;background:#080b10;opacity:var(--intro-overlay)}
+.preloader img{object-position:center}
+.preloader-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#101012b8,transparent 28%)}
+.intro-controls{position:absolute;left:clamp(24px,5vw,80px);right:clamp(24px,5vw,80px);bottom:clamp(25px,5vh,60px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+#intro-caption{text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:#ffe7b9}
+.custom-cursor{position:fixed;z-index:11;left:0;top:0;width:1px;height:1px;pointer-events:none;opacity:0;transition:opacity .2s}
+.custom-cursor.is-visible.is-enter{opacity:1}
+.cursor-orbit,.cursor-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+.cursor-orbit{width:34px;height:34px;border:1px solid #f5ddab;background:#38271844}
+.cursor-dot{width:5px;height:5px;background:#f5ddab}
+.cursor-label{position:absolute;top:20px;transform:translateX(-50%);font-size:13px;color:#fff1d4;text-shadow:0 1px 8px #000}
+.experience.is-intro .custom-cursor{display:none}
+@media(max-width:1050px){
+ .portal-wrap{left:39%;width:clamp(155px,21vw,224px)}
+ .discovery{width:min(31vw,300px);padding:14px}
+ .planet-content{gap:10px}
+ .experience-title h1{font-size:clamp(61px,9.4vw,113px)}
+}
+@media(max-width:780px){
+ .planet-list{display:none}
+ .experience.is-menu-open .planet-list{display:flex;z-index:8;left:auto;right:20px;top:72px;transform:none;animation:none;padding:8px 12px;background:#201a13f2;border:1px solid #e2c69375}
+ .portal-wrap{left:32%;top:42%;width:clamp(145px,28vw,210px)}
+ .discovery{z-index:7;right:20px;top:74px;width:min(73vw,330px);max-height:calc(100% - 100px);overflow:auto}
+ .planet-content{display:block}
+ .experience-title h1{font-size:clamp(57px,13vw,104px)}
+ .experience-title p{margin:7px 0 0}
+ .portal{border-radius:38px}
+}
+@media(max-width:440px){
+
+ .header{top:15px}
+ .nav button,.menu{height:39px;padding:0 11px;font-size:12px}
+ .portal-wrap{left:30%;top:42%;width:40vw}
+ .portal-heading{gap:4px}
+ .portal-heading strong{font-size:11px}
+}
+@media(max-height:560px) and (min-width:781px){
+ .discovery{top:16%;max-height:64%;overflow:auto;padding:12px}
+ .portal-wrap{top:42%;width:clamp(150px,16vw,225px)}
+ .experience-title h1{font-size:clamp(55px,9vw,138px)}
+}
+
+.scroll-cue{margin:0;color:#f4e7cf;text-align:right;font-size:12px;letter-spacing:.07em}
+.scroll-meter{height:2px;width:clamp(65px,13vw,180px);background:#f5e2bd48}
+.scroll-meter span{display:block;width:100%;height:100%;background:#e3bf85;transform:scaleX(0);transform-origin:left}
+.intro-attribution{position:absolute;left:clamp(24px,5vw,80px);bottom:8px;color:#eee1cb;font-size:10px}
+.intro-attribution a{color:inherit}
+@media(max-width:620px){
+ .intro-controls{display:grid;grid-template-columns:1fr auto;row-gap:9px;bottom:36px}
+ .scroll-meter{grid-column:1/-1;grid-row:2;width:100%}
+ .intro-attribution{bottom:7px;font-size:9px;max-width:90%}
+}
+.image-credits{color:inherit;pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="scroll-journey" class="scroll-journey">
+<section class="experience is-intro" data-section="home" aria-label="Jainatva cinematic journey">
+  <div class="backgrounds" aria-hidden="true">
+    <img id="temple-background" class="background is-visible" src="./assets/temple-fallback.webp" alt="">
+  </div>
+  <div class="preloader" id="preloader" aria-label="Journey from Earth to a Jain temple">
+    <picture>
+      <source media="(max-aspect-ratio: 85/100)" srcset="./assets/flight-1080/tall-poster.jpg">
+      <img id="space-poster" src="./assets/flight-1080/wide-poster.jpg" alt="">
+    </picture>
+    <div class="preloader-shade"></div>
+    <div class="intro-controls">
+      <span id="intro-caption" role="status">Outer space</span>
+      <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+      <p class="scroll-cue">Scroll to explore <span aria-hidden="true">&#8595;</span></p>
+    </div>
+    <small id="terrain-credit" class="intro-attribution" hidden><a href="https://cloudless.eox.at/" rel="noopener" target="_blank">Sentinel-2 cloudless by EOX IT Services GmbH</a> (modified Copernicus Sentinel data 2016)</small>
+  </div>
+  
+  <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+  <canvas id="orbit-frames" class="orbit-canvas" aria-hidden="true" hidden></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <header class="header chrome" inert id="journey-controls">
+    <div class="header-actions">
+      <nav class="nav" aria-label="Experience controls">
+        <button type="button" id="back-to-space">Back to space</button>
+        <button type="button" id="toggle-panel" aria-controls="discovery" aria-expanded="true">Discover</button>
+      </nav>
+      <button class="menu" type="button" aria-controls="section-nav" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+  <aside class="planet-list chrome" inert id="section-nav" aria-label="Jainatva sections"></aside>
+  <canvas id="portal-canvas" class="portal-canvas" aria-hidden="true"></canvas>
+  <section class="portal-wrap chrome" inert aria-label="Interactive destination preview">
+    <div class="portal-heading">
+      <span>Explore</span>
+      <strong id="next-name">Jain Temples</strong>
+    </div>
+    <button class="portal" id="portal" type="button" aria-label="Explore Jain Temples"></button>
+  </section>
+
+  <aside class="discovery chrome" inert id="discovery" aria-labelledby="discovery-title">
+    <h2 id="discovery-title" tabindex="-1">Discover Jainism</h2>
+    <p id="discovery-description">Explore the timeless philosophy, sacred temples, and spiritual heritage of Jainism.</p>
+    <div id="discovery-topics"></div>
+  </aside>
+
+  <section class="planet-content chrome" inert>
+    <div class="experience-title">
+      <h1 id="planet-title">JAINTVA</h1>
+      <p>Explore the Path of Peace</p>
+    </div>
+    <a class="jpmt-courtyard-link" href="#jpmt">Explore Jain Prabuddh Manch Trust <span aria-hidden="true">&#8595;</span></a>
+  </section>
+
+  <div class="custom-cursor" aria-hidden="true">
+    <span class="cursor-orbit"></span><span class="cursor-dot"></span><span class="cursor-label">Explore</span>
+  </div>
+</section>
+</div>
+<main class="jpmt-site" id="jpmt" hidden>
+  <header class="jpmt-header">
+    <div class="jpmt-container jpmt-header-inner">
+      <a class="jpmt-brand" href="#hero">
+        <img src="./assets/jpmt/logo.png" width="48" height="48" alt="">
+        <span>Jain Prabuddh Manch Trust</span>
+      </a>
+      <nav aria-label="JPMT navigation">
+        <a href="#hero">Home</a><a href="#about">About</a><a href="#features">Jaintva</a><a href="#policies">Policies</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="jpmt-reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <section id="hero" class="jpmt-hero">
+    <div class="jpmt-container jpmt-hero-grid">
+      <div>
+        <p class="jpmt-eyebrow">Samarpan for All</p>
+        <h1>Jain Prabuddh<br class="jpmt-wide-break"> Manch Trust</h1>
+        <p class="jpmt-lead">Jain Prabuddh Manch Trust is a visionary organization dedicated to uniting enlightened minds of the Jain community for societal progress. Through education, ethical values, and social initiatives, it fosters spiritual growth and collective upliftment.</p>
+        <div class="jpmt-actions">
+          <a class="jpmt-button" href="https://play.google.com/store/apps/details?id=com.jaintva">Download Jaintva <span aria-hidden="true">↗</span></a>
+          <a class="jpmt-text-link" href="#about">More about JPMT <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="jpmt-app-card">
+        <img src="./assets/jpmt/banner-mobile-app.png" width="1152" height="896" loading="lazy" alt="Jaintva mobile app screens">
+        <figcaption><strong>Jaintva App</strong> Jaintva is a dedicated platform serving the real needs of the Jain community. We are building a team of people who believe in the unity and prosperity of the Jain community.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="jpmt-section jpmt-container">
+    <div class="jpmt-split">
+      <div>
+        <p class="jpmt-eyebrow">More about JPMT</p>
+        <h2>Jain Prabuddh Manch Trust (JPMT)</h2>
+        <p>Jain Prabuddh Manch Trust is a socio-religious organization dedicated to uniting and empowering enlightened individuals of the Jain community. It serves as a platform for professionals, intellectuals, and youth to come together and work towards the upliftment of society while staying rooted in Jain principles such as non-violence, truth, and ethical living. The trust actively promotes education, cultural awareness, and spiritual growth through various events, seminars, and initiatives. It also contributes to social welfare by organizing health camps, environmental drives, and community support activities.</p>
+        <p>At its core, Jain Prabuddh Manch Trust strongly believes in Jain unity. We do not support dividing the community into sub-sects like Digambar, Shwetambar, Terapanthi, or Sthanakvasi. Instead, we believe in the strength of togetherness and work collectively to uphold the shared values and teachings of Lord Mahavir for the betterment of society and the nation.</p>
+      </div>
+      <img class="jpmt-about-photo" src="./assets/jpmt/about-5.jpg" width="1024" height="683" loading="lazy" alt="People meeting around a table">
+    </div>
+    <div class="jpmt-values">
+      <article><h3>Seva for Everyone</h3><p>JPMT aims to serve everyone, irrespective of class, caste, or status.</p></article>
+      <article><h3>Digital Unity for the Jain Community</h3><p>Jaintva is a digital initiative by JPMT that brings Jains worldwide onto one platform so they can help each other.</p></article>
+      <article><h3>Samarpan for All</h3><p>JPMT invites members of the Jain community to join the JPMT family and serve others.</p></article>
+    </div>
+  </section>
+
+  <section id="features" class="jpmt-feature-section">
+    <div class="jpmt-section jpmt-container">
+      <div class="jpmt-section-intro">
+        <h2>Jaintva</h2>
+        <p>Jaintva is a dedicated community platform created by Jain Prabuddh Manch Trust to connect, empower, and serve the Jain community worldwide. The app offers the Jain Shravak Card, community networking, event updates, and knowledge sharing. Future tools include matrimony, Sadhu-Sant resources, and more. Jaintva is built to strengthen unity, preserve cultural roots, and enable the collective growth of Jain society through technology.</p>
+      </div>
+      <div class="jpmt-feature-panel">
+        <div>
+          <div class="jpmt-tabs" role="tablist" aria-label="Jaintva features">
+            <button id="jpmt-tab-social" type="button" role="tab" aria-selected="true" aria-controls="jpmt-social">Social Presence</button>
+            <button id="jpmt-tab-solving" type="button" role="tab" aria-selected="false" aria-controls="jpmt-solving" tabindex="-1">Problem Solving</button>
+            <button id="jpmt-tab-roots" type="button" role="tab" aria-selected="false" aria-controls="jpmt-roots" tabindex="-1">Connects with Roots</button>
+          </div>
+          <div id="jpmt-social" role="tabpanel" aria-labelledby="jpmt-tab-social">
+            <h3>Expand Your Social Presence</h3>
+            <p>Jaintva strengthens your social presence by connecting you with a global network of like-minded Jains. Through interactive forums, interest-based groups, and community events, the app helps you build meaningful relationships while staying engaged with your cultural and spiritual community.</p>
+            <p><strong>Community Building</strong> connects Jains globally through interest-based groups.</p>
+          </div>
+          <div id="jpmt-solving" role="tabpanel" aria-labelledby="jpmt-tab-solving" hidden>
+            <h3>Problem Solving</h3>
+            <p><strong>Business Promotion</strong> facilitates targeted marketing for Jain entrepreneurs.</p>
+            <p><strong>Job Opportunities</strong> support professional growth within the Jain community.</p>
+            <p><strong>Professional Networking</strong> helps build a compassionate community rooted in Jain values.</p>
+          </div>
+          <div id="jpmt-roots" role="tabpanel" aria-labelledby="jpmt-tab-roots" hidden>
+            <h3>Religious Engagement</h3>
+            <p>Jaintva provides resources for spiritual connection and learning. Explore Jain traditions, deepen your faith, and stay connected with spiritual discourses and community events.</p>
+          </div>
+        </div>
+        <img src="./assets/jpmt/features-illustration-1.webp" width="1216" height="832" loading="lazy" alt="Illustration of people connecting through Jaintva">
+      </div>
+      <div class="jpmt-download">
+        <img src="./assets/jpmt/phone-app-screen.png" width="736" height="1408" loading="lazy" alt="Jaintva app on a phone">
+        <div>
+          <h2>Join Jaintva App Today</h2>
+          <p>Stay connected with the Jain community, access spiritual discourses, events, and daily inspiration—all in one place. Download Jaintva and deepen your journey with Jain values.</p>
+          <a class="jpmt-button" href="https://play.google.com/store/apps/details?id=com.jaintva">Get Jaintva on Google Play <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="jpmt-section jpmt-container jpmt-contact">
+    <div>
+      <p class="jpmt-eyebrow">Contact</p>
+      <h2>Get In Touch</h2>
+      <p>Get in touch with questions about the Jaintva app or joining Jain Prabuddh Manch Trust. Use the form or email us to join the community, receive updates, or participate in our initiatives.</p>
+      <h3>Our Location</h3>
+      <address>Jain Prabuddh Manch Trust<br>New Nutan Nagar, Khargone 451001</address>
+      <h3>Email Address</h3>
+      <a href="mailto:contact.jaintav@gmail.com">contact.jaintav@gmail.com</a><br>
+      <a href="mailto:jainprabuddhmanch@gmail.com">jainprabuddhmanch@gmail.com</a>
+    </div>
+    <form id="jpmt-contact-form" class="jpmt-form" action="mailto:jainprabuddhmanch@gmail.com" method="get">
+      <div class="jpmt-field-row">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Subject<input name="subject" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="jpmt-button" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
+      <p class="jpmt-form-note">Review and send the draft from your email app.</p>
+    </form>
+  </section>
+
+  <footer class="jpmt-footer" id="policies">
+    <div class="jpmt-container">
+      <div class="jpmt-footer-grid">
+        <div>
+          <a class="jpmt-brand" href="https://jainprabuddhmanchtrust.org/index.html">
+            <img src="./assets/jpmt/logo.png" width="48" height="48" loading="lazy" alt="">
+            <span>Jain Prabuddh Manch Trust</span>
+          </a>
+          <address>New Nutan Nagar, Khargone 451001</address>
+          <a href="mailto:jainprabuddhmanch@gmail.com">jainprabuddhmanch@gmail.com</a>
+        </div>
+        <nav aria-label="Useful links">
+          <h3>Useful Links</h3>
+          <a href="#hero">Home</a><a href="#about">About us</a><a href="#features">Jaintva</a><a href="#contact">Contact</a><a href="#scroll-journey">Back to the cinematic journey</a>
+        </nav>
+        <nav aria-label="Legal links">
+          <h3>Legal</h3>
+          <a href="https://jainprabuddhmanchtrust.org/policies.html">Policy Center</a>
+          <a href="https://jainprabuddhmanchtrust.org/terms-of-service.html">Terms of Service</a>
+          <a href="https://jainprabuddhmanchtrust.org/privacy-policy.html">Privacy Policy</a>
+          <a href="https://jainprabuddhmanchtrust.org/community-guidelines.html">Community Guidelines</a>
+          <a href="https://jainprabuddhmanchtrust.org/account-deletion.html">Account Deletion</a>
+        </nav>
+      </div>
+      <div class="jpmt-copyright">© jainprabuddhmanchtrust.org. All rights reserved. <a href="./assets/SOURCES.md">Image credits</a></div>
+    </div>
+  </footer>
+</main>
+
+
+<script src="./jpmt.js" defer></script>
+<script src="./assets/gsap/dist/gsap.min.js"></script>
+<script src="./assets/gsap/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"./assets/package/build/three.module.min.js"}}
+</script>
+<script>
+function projectedPath(context, cx, cy, w, h, radius, rx, ry) {
+  const r = Math.min(radius, w / 2, h / 2);
+  const halfPi = Math.PI / 2;
+  const corners = [
+    [w / 2 - r, -h / 2 + r, -halfPi],
+    [w / 2 - r, h / 2 - r, 0],
+    [-w / 2 + r, h / 2 - r, halfPi],
+    [-w / 2 + r, -h / 2 + r, Math.PI]
+  ];
+  const ax = rx * Math.PI / 180;
+  const ay = ry * Math.PI / 180;
+  const sinX = Math.sin(ax), cosX = Math.cos(ax);
+  const sinY = Math.sin(ay), cosY = Math.cos(ay);
+  context.beginPath();
+  for (const [cornerX, cornerY, start] of corners) {
+    for (let step = 0; step <= 10; step++) {
+      const angle = start + halfPi * step / 10;
+      const x = cornerX + Math.cos(angle) * r;
+      const y = cornerY + Math.sin(angle) * r;
+      const depth = x * sinY - y * sinX;
+      const perspective = 850 / (850 + depth);
+      context.lineTo(cx + x * cosY * perspective, cy + y * cosX * perspective);
+    }
+  }
+  context.closePath();
+}
+
+const byId = id => document.getElementById(id);
+const experience = document.querySelector('.experience');
+const list = byId('section-nav');
+const panel = byId('discovery');
+const menu = document.querySelector('.menu');
+const panelToggle = byId('toggle-panel');
+const portal = byId('portal');
+const intro = byId('preloader');
+const courtyardControls = experience.querySelectorAll('.chrome');
+const scrollTrack = byId('scroll-journey');
+const trustSite = byId('jpmt');
+const scrollMeter = byId('scroll-meter-fill');
+const credit = byId('terrain-credit');
+const mobile = matchMedia('(max-width:780px)');
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const cursor = document.querySelector('.custom-cursor');
+const sceneCanvas = byId('scene-canvas');
+const frameCanvas = byId('orbit-frames');
+const previewCanvas = byId('portal-canvas');
+const context = previewCanvas.getContext('2d');
+const temple = byId('temple-background');
+const aerial = new Image();
+// These stills illustrate a fictional temple location.
+aerial.src = './assets/temple-preview.webp';
+let width = 0, height = 0;
+let selected = 0;
+let portalFrame = 0;
+let journeyTrigger;
+let voyage, voyageModule, pendingVoyage;
+let orbitFrames, journeyFrame=0;
+let journeyVisible=true;
+let journeyTime = 0;
+let scrollTarget = 0;
+let lastLiveTime;
+const prepareCourtyardAt=12.4;
+let maskScale = 0;
+let targetX = 0, targetY = 0, rotX = 0, rotY = 0;
+let pointerX = 0, pointerY = 0, pointerInside = false;
+let lastFrame;
+
+const principles = [
+  ['AHIMSA','The path of non-violence and compassion towards all living beings.'],
+  ['ANEKANTAVAD','Understanding truth through multiple perspectives.'],
+  ['APARIGRAHA','The principle of simplicity and non-attachment.']
+];
+const sections = [
+  {name:'Home', key:'home', title:'Discover Jainism', description:'Explore the timeless philosophy, sacred temples, and spiritual heritage of Jainism.', topics:principles, image:temple, focus:.50},
+  {name:'Jain Temples', key:'temples', title:'Jain Temples', description:'Explore the architecture, courtyards, and sacred spaces of Jain temple traditions.', topics:[['ARCHITECTURE','Carved pillars and marble halls invite quiet observation.'],['PRANAM','Folded hands and a gentle bow express reverence.']], image:aerial, focus:.51},
+  {name:'Tirthankars', key:'tirthankars', title:'Tirthankars', description:'Explore the teachers who show the path to spiritual liberation in Jain tradition.', topics:[['TEACHINGS','Right faith, right knowledge, and right conduct guide the path.']], image:temple, focus:.50},
+  {name:'Jain Philosophy', key:'philosophy', title:'Jain Philosophy', description:'Explore how Jain values guide everyday decisions and spiritual practice.', topics:principles, image:temple, focus:.60},
+  {name:'Jain Community', key:'community', title:'Jain Community', description:'Explore the ways Jain communities learn, serve, and preserve their spiritual heritage.', topics:[['SEVA','Service offers a way to put compassion into practice.'],['HERITAGE','Shared learning connects generations.']], image:aerial, focus:.48}
+];
+const nextSection = () => (selected + 1) % sections.length;
+
+function setPanel(open) {
+  panel.hidden = !open;
+  panelToggle.setAttribute('aria-expanded', String(open));
+}
+function setMenu(open) {
+  experience.classList.toggle('is-menu-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+function showSection(index, openPanel = true) {
+  selected = index;
+  const section = sections[index];
+  const next = sections[nextSection()];
+  experience.dataset.section = section.key;
+  for (const [i, button] of Array.from(list.children).entries()) {
+    button.classList.toggle('active', index === i);
+    if (index === i) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+  byId('discovery-title').textContent = section.title;
+  byId('discovery-description').textContent = section.description;
+  byId('discovery-topics').replaceChildren(...section.topics.map(([title, description]) => {
+    const article = document.createElement('article');
+    const heading = document.createElement('h3');
+    const text = document.createElement('p');
+    heading.textContent = title;
+    text.textContent = description;
+    article.append(heading,text);
+    return article;
+  }));
+  byId('next-name').textContent = next.name;
+  portal.setAttribute('aria-label', `Explore ${next.name}`);
+  setMenu(false);
+  if (openPanel) setPanel(true);
+  schedulePortal();
+}
+
+function queueJourneyFrame() {
+  if(!journeyVisible||journeyFrame||(!voyage&&!orbitFrames))return;
+  journeyFrame=requestAnimationFrame(()=>{
+    journeyFrame=0;
+    if(!journeyVisible)return;
+    const next=journeyTrigger
+      ? orbitFrames?.stepToward(journeyTime,scrollTarget)??(journeyTime+Math.sign(scrollTarget-journeyTime)*Math.min(.04,Math.abs(scrollTarget-journeyTime)))
+      : journeyTime;
+    const covered=orbitFrames?.paint(next);
+    if(covered===null)return;
+    const changed=journeyTime!==next;
+    journeyTime=next;
+    if(changed&&journeyTrigger)updateJourneyUI();
+    const revealLive=!reduced.matches&&journeyTime>=voyageModule.duration;
+    const prepareLive=!reduced.matches&&journeyTime>=prepareCourtyardAt;
+    if((!covered||prepareLive)&&voyageModule&&!pendingVoyage&&!sceneCanvas.hidden){
+      loadVoyage().then(queueJourneyFrame);
+    }
+    let liveAmount=0;
+    if(voyage&&(!covered||revealLive)){
+      if(lastLiveTime!==journeyTime){
+        voyage.render(journeyTime);
+        lastLiveTime=journeyTime;
+      }
+      liveAmount=1;
+    }
+    frameCanvas.style.opacity=String(1-liveAmount);
+    const picture=journeyTime<=.045?1:0;
+    const available=voyage||!frameCanvas.hidden||experience.classList.contains('is-arrived');
+    experience.style.setProperty('--poster',available?picture:1);
+    if(journeyTrigger&&journeyTime!==scrollTarget)queueJourneyFrame();
+  });
+}
+function resizeCanvas() {
+  width = experience.clientWidth;
+  height = experience.clientHeight;
+  const density = Math.min(devicePixelRatio || 1, 1.6);
+  if (context) {
+    previewCanvas.width = Math.round(width*density);
+    previewCanvas.height = Math.round(height*density);
+    context.setTransform(density,0,0,density,0,0);
+  }
+  voyage?.resize(width,height);
+  lastLiveTime=undefined;
+  orbitFrames?.resize(width,height);
+  queueJourneyFrame();
+  schedulePortal();
+}
+function drawCover(ctx, image, box, zoom = 1, focusX = .5, focusY = .5, opacity = 1) {
+  if (!ctx || !image.complete || !image.naturalWidth || !opacity) return;
+  const scale = Math.max(box.w/image.naturalWidth,box.h/image.naturalHeight)*zoom;
+  const w = image.naturalWidth*scale, h = image.naturalHeight*scale;
+  const x = box.x + Math.min(0,Math.max(box.w-w,box.w*.5-w*focusX));
+  const y = box.y + Math.min(0,Math.max(box.h-h,box.h*.5-h*focusY));
+  ctx.globalAlpha = opacity;
+  ctx.drawImage(image,x,y,w,h);
+  ctx.globalAlpha = 1;
+}
+
+function schedulePortal() {
+  if (!portalFrame && maskScale>0) {
+    portalFrame = requestAnimationFrame(drawPortal);
+  }
+}
+function drawPortal(now) {
+  portalFrame = 0;
+  const dt = Math.min(40, now-(lastFrame ?? now));
+  lastFrame = now;
+  const tilt = Math.min(1,dt*.009);
+  rotX += (targetX-rotX)*tilt;
+  rotY += (targetY-rotY)*tilt;
+  const rect = portal.getBoundingClientRect();
+  const root = experience.getBoundingClientRect();
+  const cx = rect.left-root.left+rect.width/2;
+  const cy = rect.top-root.top+rect.height/2;
+  const w = rect.width*maskScale;
+  const h = rect.height*maskScale;
+  const preview = sections[nextSection()];
+  if (context) {
+    context.clearRect(0,0,width,height);
+    if (w>1 && h>1) {
+      projectedPath(context,cx,cy,w,h,Math.min(58,rect.width*.26)*maskScale,rotX,rotY);
+      context.save();
+      context.clip();
+      context.fillStyle = '#272019';
+      context.fillRect(0,0,width,height);
+      drawCover(context,preview.image,{x:cx-w/2,y:cy-h/2,w,h},1.14,preview.focus,.5);
+      context.restore();
+    }
+  } else {
+    portal.style.background = `#272019 url("${preview.image.src}") center / cover`;
+  }
+  if (pointerInside) cursor.style.transform = `translate3d(${pointerX}px,${pointerY}px,0)`;
+  if (Math.abs(rotX-targetX)+Math.abs(rotY-targetY)>.02) schedulePortal();
+}
+
+let lastArrival;
+function setArrival(amount) {
+  if(amount===lastArrival)return;
+  lastArrival=amount;
+  const arrived=amount>=.999;
+  experience.style.setProperty('--arrival',amount);
+  experience.style.setProperty('--intro-overlay',1-amount);
+  experience.classList.toggle('is-intro',amount===0);
+  if (experience.classList.contains('is-arrived')!==arrived) {
+    experience.classList.toggle('is-arrived',arrived);
+    trustSite.hidden=!arrived;
+    for (const element of courtyardControls) element.inert=!arrived;
+  }
+  intro.hidden=arrived;
+  intro.inert=amount>.3;
+  maskScale=amount;
+  if (amount>0) schedulePortal();
+  else if (context) context.clearRect(0,0,width,height);
+}
+
+function showStaticCourtyard() {
+  journeyTrigger?.kill();
+  journeyTrigger=undefined;
+  scrollTrack.classList.add('is-static');
+  byId('back-to-space').hidden=true;
+  credit.hidden=true;
+  if(voyageModule)scrollTarget=journeyTime=voyageModule.duration;
+  queueJourneyFrame();
+  setArrival(1);
+}
+
+function loadVoyage() {
+  if (pendingVoyage) return pendingVoyage;
+  pendingVoyage=voyageModule.createVoyage(sceneCanvas).then(scene=>{
+    voyage=scene;
+    voyage.resize(width,height);
+    sceneCanvas.addEventListener('webglcontextlost',()=>{
+      voyage=undefined;
+      sceneCanvas.hidden=true;
+      if(orbitFrames)queueJourneyFrame();
+      else showStaticCourtyard();
+    });
+    return voyage;
+  }).catch(error=>{
+    console.warn('The 3D journey could not start.',error);
+    sceneCanvas.hidden=true;
+    return undefined;
+  });
+  return pendingVoyage;
+}
+
+function setScrollTarget(progress) {
+  // Snap the endpoints to compensate for rounded browser scroll offsets.
+  if(progress>.999)progress=1;
+  else if(progress<.001)progress=0;
+  scrollTarget=progress*voyageModule.duration;
+  queueJourneyFrame();
+}
+
+function updateJourneyUI() {
+  const progress=journeyTime/voyageModule.duration;
+  scrollMeter.style.transform=`scaleX(${progress})`;
+  const title=voyageModule.phaseName(journeyTime);
+  const caption=byId('intro-caption');
+  if(caption.textContent!==title)caption.textContent=title;
+  credit.hidden=journeyTime<5.65||journeyTime>17.7;
+  setArrival(progress===1?1:Math.max(0,Math.min(.998,(progress-.95)/.05)));
+}
+
+function configureScroll() {
+  if (!voyageModule || reduced.matches || !window.gsap || !window.ScrollTrigger) {
+    showStaticCourtyard();
+    return;
+  }
+  scrollTrack.classList.remove('is-static');
+  byId('back-to-space').hidden=false;
+  journeyTrigger?.kill();
+  gsap.registerPlugin(ScrollTrigger);
+  journeyTrigger=ScrollTrigger.create({
+    trigger:scrollTrack,start:'top top',end:'bottom bottom',
+    onUpdate:trigger=>setScrollTarget(trigger.progress),
+    onRefresh:trigger=>setScrollTarget(trigger.progress)
+  });
+  updateJourneyUI();
+  setScrollTarget(journeyTrigger.progress);
+}
+
+async function initializeJourney() {
+  byId('intro-caption').textContent='Preparing the journey';
+  const [cachedFrames,module]=await Promise.all([
+    import('./orbit-frames.js').catch(()=>undefined),
+    import('./voyage.js').catch(()=>undefined)
+  ]);
+  voyageModule=module;
+  if(!module){
+    showStaticCourtyard();
+    return;
+  }
+  if(cachedFrames){
+    orbitFrames=cachedFrames.createOrbitFrames(frameCanvas,queueJourneyFrame);
+    orbitFrames.resize(width,height);
+  }
+  experience.classList.add('voyage-ready');
+  configureScroll();
+  if(orbitFrames)queueJourneyFrame();
+  else loadVoyage().then(scene=>scene?queueJourneyFrame():showStaticCourtyard());
+}
+
+sections.forEach((section,index)=>{
+  const item=document.createElement('button');
+  item.type='button';
+  item.className='planet-item';
+  item.textContent=section.name;
+  item.addEventListener('click',()=>{
+    showSection(index);
+    if (mobile.matches) byId('discovery-title').focus({preventScroll:true});
+  });
+  list.append(item);
+});
+portal.addEventListener('click',()=>showSection(nextSection()));
+panelToggle.addEventListener('click',()=>{
+  setMenu(false);
+  setPanel(panel.hidden);
+});
+menu.addEventListener('click',()=>{
+  const opening=!experience.classList.contains('is-menu-open');
+  if (opening && mobile.matches) setPanel(false);
+  setMenu(opening);
+});
+byId('back-to-space').addEventListener('click',()=>{
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+reduced.addEventListener('change',()=>{if(voyageModule)configureScroll();});
+mobile.addEventListener('change',()=>{setPanel(!mobile.matches);setMenu(false);resizeCanvas();});
+window.addEventListener('resize',resizeCanvas);
+window.addEventListener('keydown',event=>{
+  if(event.key==='Escape') {
+    if(!intro.hidden) return;
+    if (experience.classList.contains('is-menu-open')) {setMenu(false);menu.focus();}
+    else {setPanel(false);panelToggle.focus();}
+  }
+});
+window.addEventListener('pointermove',event=>{
+  if (event.pointerType==='touch') return;
+  pointerX=event.clientX;
+  pointerY=event.clientY;
+  targetY=(pointerX/window.innerWidth-.5)*37.4;
+  targetX=(pointerY/window.innerHeight-.5)*-33;
+  schedulePortal();
+});
+window.addEventListener('pointerleave',()=>{
+  targetX=targetY=0;
+  pointerInside=false;
+  cursor.classList.remove('is-visible','is-enter');
+  schedulePortal();
+});
+portal.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='touch') return;
+  pointerInside=true;
+  cursor.classList.add('is-visible','is-enter');
+});
+portal.addEventListener('pointerleave',()=>{
+  pointerInside=false;
+  cursor.classList.remove('is-visible','is-enter');
+});
+for(const image of [aerial,temple]) image.addEventListener('load',schedulePortal);
+showSection(0,false);
+setPanel(!mobile.matches);
+resizeCanvas();
+new IntersectionObserver(([entry])=>{
+  journeyVisible=entry.intersectionRatio>.01;
+  if(journeyVisible)queueJourneyFrame();
+},{threshold:[0,.01]}).observe(experience);
+initializeJourney();
+
+</script>
+</body>
+</html>
